@@ -16,11 +16,13 @@ func InitialRoute(mux *http.ServeMux, manager *middleware.Manager) {
 		"GET /products",
 		manager.With(
 			http.HandlerFunc(handler.ProductsHandler),
+			middleware.JwtMiddleware,
 		))
 	mux.Handle(
 		"POST /products",
 		manager.With(
 			http.HandlerFunc(handler.CreateProductHandler),
+			middleware.JwtMiddleware,
 		))
 	mux.Handle(
 		"POST /auth/register",

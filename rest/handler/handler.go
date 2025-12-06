@@ -63,8 +63,8 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 }
 func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	type Claim struct {
-		FirstName string `json:"first_name"`
-		Password  string `json:"password"`
+		Name     string `json:"name"`
+		Password string `json:"password"`
 	}
 	d := &Claim{}
 	data := json.NewDecoder(r.Body)
@@ -72,24 +72,14 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 	jwt := utils.CreateJwt("secret", utils.Claim{
 		Sub:         "1",
-		FirstName:   d.FirstName,
+		FirstName:   d.Name,
 		LastName:    "last_name",
 		Email:       "email",
 		IsShopOwner: "false",
 	})
 
 	encode := json.NewEncoder(w)
-	type Res struct {
-		JWT  string "json:jwt"
-		data Claim
-	}
-	encode.Encode(Res{
-		JWT: jwt,
-		data: Claim{
-			FirstName: d.FirstName,
-			Password:  d.Password,
-		},
-	})
+	encode.Encode(jwt)
 }
 func GetUserHandler(w http.ResponseWriter, r *http.Request) {
 	users := db.User{}.GetAllUsers()
